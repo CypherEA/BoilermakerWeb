@@ -1,0 +1,102 @@
+/* Subtle steel-grid scanlines */
+.crt-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scanlines);
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 6px
+  );
+}
+
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--arc-cyan);
+  box-shadow: 0 0 10px var(--arc-cyan);
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--arc-cyan);
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.glass-panel {
+  position: relative;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spa-view-enter {
+  animation: viewFadeIn 0.16s ease-out;
+}
+
+@keyframes rageOverdrivePulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 0, 85, 0.6),
+      0 0 28px rgba(255, 0, 85, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(0, 229, 255, 0.65),
+      0 0 36px rgba(255, 0, 85, 0.42);
+  }
+}
+
+.rage-sim[data-rage='max'] {
+  border-color: rgba(255, 0, 85, 0.72);
+  animation: rageOverdrivePulse 1.35s ease-in-out infinite;
+}
+
+@keyframes signupTargetFlash {
+  0% {
+    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.9), 0 0 32px rgba(0, 229, 255, 0.45);
+  }
+  100% {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.flash-highlight {
+  animation: signupTargetFlash 1.2s ease-out;
+}

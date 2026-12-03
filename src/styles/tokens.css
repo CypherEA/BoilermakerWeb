@@ -1,0 +1,78 @@
+:root {
+  /* Welded Steel & Arc Cyan Palette (derived from Boilermaker GRC logo) */
+  --bg-void: #060c14;
+  --bg-elevated: #0b1522;
+  --bg-panel: #101e2e;
+  --bg-glass: rgba(11, 21, 34, 0.9);
+  --bg-glass-strong: rgba(8, 16, 26, 0.96);
+  --bg-chip: rgba(18, 34, 52, 0.9);
+
+  /* Welding Arc & Circuit Blues */
+  --arc-cyan: #00e5ff;
+  --arc-ice: #8cf4ff;
+  --circuit-blue: #1e6fa8;
+  --circuit-deep: #123859;
+
+  /* Brushed Steel Neutrals */
+  --steel-light: #d7e2e8;
+  --steel-mid: #8fa3ae;
+  --steel-dark: #4f646e;
+
+  /* Aliases for shared components */
+  --neon-cyan: var(--arc-cyan);
+  --neon-cyan-bright: var(--arc-ice);
+  --neon-purple: var(--circuit-blue);
+  --neon-magenta: #38bdf8;
+  --warn-orange: #38bdf8;
+  --alert-red: #f87171;
+  --lime-irritated: #5eead4;
+
+  /* Text Hierarchy */
+  --text-primary: #edf4f7;
+  --text-secondary: #a8bcc7;
+  --text-muted: #768c98;
+
+  /* Borders & Glows */
+  --border-subtle: rgba(0, 229, 255, 0.2);
+  --border-strong: rgba(0, 229, 255, 0.5);
+  --border-steel: rgba(143, 163, 174, 0.24);
+  --shadow-card: 0 18px 42px rgba(2, 7, 14, 0.6);
+  --glow-arc: 0 0 24px rgba(0, 229, 255, 0.26);
+
+  /* Typography */
+  --font-display: 'Orbitron', system-ui, -apple-system, sans-serif;
+  --font-hud: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Geometry */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --chamfer-sm: polygon(
+    0 7px,
+    7px 0,
+    100% 0,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0 100%
+  );
+
+  /* Z-index */
+  --z-base: 1;
+  --z-card: 10;
+  --z-header: 40;
+  --z-drawer: 45;
+  --z-scanlines: 80;
+
+  /* Rage Simulator Dynamic Defaults */
+  --sim-accent: #00e5ff;
+  --sim-border: rgba(0, 229, 255, 0.42);
+  --sim-bg-tint: rgba(0, 229, 255, 0.07);
+}
+
+[data-rage='max'] {
+  --sim-accent: #ff0055;
+  --sim-border: rgba(255, 0, 85, 0.72);
+  --sim-bg-tint: rgba(255, 0, 85, 0.14);
+}
